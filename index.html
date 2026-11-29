@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Start Login Screen  -->
+
+    <section class="screen" id="login-screen">
+      <div class="login-header">
+        <p><span>&lt;/&gt;</span> كويز الويب</p>
+        <button class="mode-btn" type="button">☀️</button>
+      </div>
+      <div class="login-content">
+        <div class="content-heading">
+          <span>HTML · CSS · JavaScript</span>
+          <h1>اختبر نفسك في أساسيات الويب</h1>
+          <p>أسئلة سريعة في HTML وCSS وJavaScript، وشوف مستواك في دقايق.</p>
+        </div>
+
+        <form class="login-input">
+          <h2>اسمك إيه؟</h2>
+          <label for="input-name">الاسم</label>
+          <br />
+          <input type="text" id="input-name" placeholder="مثلا: رضا" />
+
+          <div class="input-info">
+            <span>من 2 لـ 20 حرف</span>
+            <span id="input-length">0/20</span>
+          </div>
+
+          <button id="start-btn" type="submit">ابدأ الكويز</button>
+          <button id="guest-btn" type="button">كمّل كضيف</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- End Login Screen -->
+
+    <!-- Start Main Screen -->
+    <section class="screen" id="main-screen">
+      <div class="main-header">
+        <div class="header-content">
+          <span id="first-letter">ر</span>
+          <div class="header-name">
+            <h2>أهلاً، <span id="user-name">رضا</span></h2>
+            <p>جاهز تتحدي نفسك؟</p>
+          </div>
+        </div>
+        <button class="mode-btn" type="button">☀️</button>
+      </div>
+
+      <form class="quiz-form" id="quiz-form">
+        <div class="main-content">
+          <div class="content-heading">
+            <div class="result">
+              <div class="high-result">
+                <p>أعلي نتيجة</p>
+                <p><span id="high_result">0</span>/10</p>
+              </div>
+              <div class="try-num">
+                <p>عدد المحاولات</p>
+                <span id="try_num">0</span>
+              </div>
+            </div>
+            <div class="levels">
+              <h3 id="level-name">المستوي</h3>
+              <div class="level">
+                <label>
+                  <input
+                    class="level-input"
+                    type="radio"
+                    name="level"
+                    value="easy"
+                  />
+                  <p>سهل</p>
+                </label>
+
+                <label>
+                  <input
+                    class="level-input"
+                    type="radio"
+                    name="level"
+                    value="medium"
+                  />
+                  <p>متوسط</p>
+                </label>
+
+                <label>
+                  <input
+                    class="level-input"
+                    type="radio"
+                    name="level"
+                    value="hard"
+                  />
+                  <p>صعب</p>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-select">
+            <h3 id="section-name">اختار القسم</h3>
+
+            <div>
+              <input
+                class="section-input"
+                type="radio"
+                name="section"
+                value="HTML"
+              />
+              <div>
+                <span class="html">&lt;/&gt;</span>
+              </div>
+              <div>
+                <p>HTML</p>
+                <span>10 أسئلة</span>
+              </div>
+            </div>
+
+            <div>
+              <input
+                class="section-input"
+                type="radio"
+                name="section"
+                value="CSS"
+              />
+              <div><span class="css">{ }</span></div>
+              <div>
+                <p>CSS</p>
+                <span>10 أسئلة</span>
+              </div>
+            </div>
+
+            <div>
+              <input
+                class="section-input"
+                type="radio"
+                name="section"
+                value="JS"
+              />
+              <div><span class="js">JS</span></div>
+              <div>
+                <p>JavaScript</p>
+                <span>10 أسئلة</span>
+              </div>
+            </div>
+
+            <button id="start-btn2" type="submit">ابدأ الكويز</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- End Main Screen -->
+
+    <!-- start Quiz Screen -->
+
+    <section class="screen" id="quiz-screen">
+      <div class="quiz-header">
+        <div class="quiz-status">
+          <button type="button" class="previous-main-quiz">→</button>
+          <span id="quiz-counter"
+            >سؤال <span id="question-number">1</span> من 10</span
+          >
+          <span id="quiz-timer">00:00</span>
+        </div>
+
+        <div class="quiz-progress">
+          <span class="quiz-progress-step active"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+          <span class="quiz-progress-step"></span>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="question-card">
+          <div class="question-meta">
+            <span class="question-category"> CSS </span>
+            <span class="question-level"> متوسط </span>
+          </div>
+          <div class="question-block">
+            <h2 id="question-text"></h2>
+          </div>
+        </div>
+
+        <form class="question-form">
+          <fieldset class="answers-list">
+            <label class="answer-option">
+              <input
+                class="answer-input"
+                type="radio"
+                name="answer"
+                value="0"
+              />
+              <span class="answer-letter">أ</span>
+              <span class="answer-text answer1"></span>
+            </label>
+
+            <label class="answer-option">
+              <input
+                class="answer-input"
+                type="radio"
+                name="answer"
+                value="1"
+              />
+              <span class="answer-letter">ب</span>
+              <span class="answer-text answer2"></span>
+            </label>
+
+            <label class="answer-option">
+              <input
+                class="answer-input"
+                type="radio"
+                name="answer"
+                value="2"
+              />
+              <span class="answer-letter">ج</span>
+              <span class="answer-text answer3"></span>
+            </label>
+
+            <label class="answer-option">
+              <input
+                class="answer-input"
+                type="radio"
+                name="answer"
+                value="3"
+              />
+              <span class="answer-letter">د</span>
+              <span class="answer-text answer4"></span>
+            </label>
+          </fieldset>
+
+          <button type="submit" class="answer-btn">تأكيد الإجابة</button>
+
+          <button type="button" class="next-btn" style="display: none">
+            التالي
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- End Quiz Screen -->
+
+    <!-- Start Result Screen -->
+    <section class="screen" id="result-screen">
+      <div class="result-header">
+        <h1>انتهى الكويز</h1>
+        <button class="mode-btn">☀️</button>
+      </div>
+
+      <div class="result-body">
+        <div class="result-box">
+          <span class="result-badge"> رقم قياسي جديد </span>
+
+          <div class="score-circle">
+            <p><span class="score-number">8</span>/10</p>
+            <span class="score-percent">80%</span>
+          </div>
+
+          <h2 class="result-message">شغل عالي!</h2>
+        </div>
+
+        <div class="result-sidebar">
+          <div class="result-stats">
+            <div class="stat-card correct-card">
+              <span class="stat-value correct_num">8</span>
+              <span class="stat-label">صح</span>
+            </div>
+
+            <div class="stat-card wrong-card">
+              <span class="stat-value wrong_num">2</span>
+              <span class="stat-label">غلط</span>
+            </div>
+
+            <div class="stat-card time-card">
+              <span class="stat-value">02:41</span>
+              <span class="stat-label">الوقت</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="restart-quiz-btn">إعادة الكويز</button>
+
+            <button class="review-answers-btn">راجع الإجابات</button>
+
+            <button class="back-home-btn">الرجوع للرئيسية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Result Screen -->
+
+    <!-- Start Review Screen -->
+
+    <section class="screen" id="review-screen">
+      <!-- Header -->
+      <header class="review-header">
+        <div class="review-title">
+          <button class="previous-main-quiz" type="button">→</button>
+          <h1>مراجعة الإجابات</h1>
+        </div>
+
+        <div class="review-stats">
+          <button class="filter-button review-total-answer_btn active">الكل: 10</button>
+          <button class="filter-button review-wrong-answer_btn">
+            الغلط: <span class="wrong_num">2</span>
+          </button>
+          <button class="filter-button review-correct-answer_btn">
+            الصح: <span class="correct_num">8</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Review Body -->
+      <main class="review-body">
+        <div class="review-questions">
+          <!-- Question 1 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 2 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 3 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 4 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 5 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 6 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 7 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 8 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 9 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+
+          <!-- Question 10 -->
+          <article class="review-question">
+            <div class="review-question-content">
+              <h3 class="review-question-text"></h3>
+              <p class="review-user-answer"></p>
+              <p class="review-correct-answer"></p>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="review-footer">
+        <button class="result-btn" type="button">رجوع للنتيجة</button>
+      </footer>
+    </section>
+
+    <!-- End Review Screen -->
+
+    <!-- End Review Screen -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="questions.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
