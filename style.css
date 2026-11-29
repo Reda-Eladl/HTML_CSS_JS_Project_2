@@ -785,6 +785,32 @@ input[type='radio'] {
   left: 25px;
 }
 
+
+@media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+  #quiz-screen .quiz-body{
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #quiz-screen .quiz-body .question-card {
+   text-align: center;
+        margin: 30px 0 0;
+        flex:  none;
+        width: 100%;
+  }
+
+ #quiz-screen .quiz-body .question-card .question-block {
+  padding: 20px 15px;
+  }
+ #quiz-screen .question-form{
+  width: 100%;
+  }
+
+}
+
 /* End Quiz Screen  */
 
 /* Start Result Screen  */
@@ -1007,6 +1033,26 @@ input[type='radio'] {
   color: #ff7a59 !important;
 }
 
+@media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+  #result-screen .result-body{
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #result-screen .result-sidebar {
+width: 100%;
+  }
+  #result-screen .result-box {
+margin-top: 20px;
+  }
+
+}
+
+
+
 /* End Result Screen  */
 
 /* Start Review Screen  */
@@ -1152,4 +1198,63 @@ border-color: var(--bad) !important;
     right: 15px;
 }
 
+/* @media (max-width: 767px) {
+  body {
+    overflow: hidden;
+  }
+  #review-screen .review-header{
+    flex-direction: column;
+    
+  }
+
+  #result-screen .result-sidebar {
+width: 100%;
+  }
+  #result-screen .result-box {
+margin-top: 20px;
+  }
+
+} */
+
+@media (max-width: 1140px) {
+  body {
+    overflow: scroll;
+  }
+  #review-screen {
+    padding: 25px;
+    padding: 25px;
+        height: auto;
+        min-height: 100vh;
+  }
+
+  #review-screen .review-header {
+    flex-direction: column; 
+  }
+  #review-screen .review-body {
+    height: auto; /* بدل calc(100vh - 200px) اللي بتقص المحتوى */
+  }
+
+  #review-screen .review-questions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  #review-screen .review-question {
+    width: 100%;
+  }
+
+  #review-screen .review-question-text {
+    font-size: 16px;
+  }
+
+  #review-screen .review-footer {
+    margin-top: 20px;
+  }
+
+  #review-screen .result-btn {
+    width: 100%;
+    padding: 12px 0;
+  }
+}
 /* End Review Screen  */
